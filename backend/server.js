@@ -109,7 +109,7 @@ async function writeAdminConfig(config) {
 }
 function requireAdmin(req, res, next) {
   const expected = process.env.NEXO_ADMIN_TOKEN;
-  const supplied = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  const supplied = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
   if (!expected || !supplied || supplied.length !== expected.length ||
       !crypto.timingSafeEqual(Buffer.from(supplied), Buffer.from(expected))) {
     return res.status(401).json({ error: "Unauthorized" });
